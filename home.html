@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Счетчик дней</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-color: #f0f0f0;
+        }
+        #counter {
+            font-size: 48px;
+            color: #333;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Прошло дней с события:</h1>
+    <div id="counter">0</div>
+
+    <script>
+        // Установите дату события в формате ГОД, МЕСЯЦ-1, ДЕНЬ
+        const startDate = new Date(2025, 8, 1); // 1 сентября 2025 (месяцы от 0 до 11)
+        const counterElement = document.getElementById("counter");
+
+        function updateCounter() {
+            const today = new Date();
+            // Разница в миллисекундах
+            const diff = today - startDate;
+            // Перевод в дни
+            const daysPassed = Math.floor(diff / (1000 * 60 * 60 * 24));
+            counterElement.textContent = daysPassed;
+        }
+
+        // Обновляем счетчик сразу и каждые 1 минуту
+        updateCounter();
+        setInterval(updateCounter, 60000);
+    </script>
+</body>
+</html>
